@@ -10,7 +10,7 @@
 const express = require("express");
 const cors = require("cors");
 const puppeteer = require("puppeteer-core");
-const chromium = require("@sparticuz/chromium");
+const chromium = require("@sparticuz/chromium").default;
 const { CATEGORIES } = require("./categories");
 const { scrapeCategory } = require("./scraper");
 
@@ -39,9 +39,8 @@ async function runScanJob(jobId) {
   try {
     browser = await puppeteer.launch({
       args: chromium.args,
-      defaultViewport: chromium.defaultViewport,
       executablePath: await chromium.executablePath(),
-      headless: chromium.headless,
+      headless: true,
     });
 
     for (let i = 0; i < CATEGORIES.length; i++) {
