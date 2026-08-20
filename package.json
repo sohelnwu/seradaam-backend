@@ -1,10 +1,11 @@
 {
   "name": "seradaam-backend",
   "version": "1.0.0",
-  "description": "সেরাদাম — Daraz deal-hunter backend (Puppeteer scraper + scan job API)",
+  "description": "seradaam backend",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "postinstall": "npx puppeteer browsers install chrome"
   },
   "engines": {
     "node": ">=18"
